@@ -1,0 +1,222 @@
+/* =============================================
+   BIENVENIDOS A MI GRAN REVELACION
+   Proyecto: Tarjetas Raspa y Gana
+   Archivo: style.css
+============================================= */
+
+/* ── Reset ──────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 100%);
+  font-family: 'Segoe UI', sans-serif;
+  padding-bottom: 30px;
+}
+
+/* ── Header ─────────────────────────────── */
+.header {
+  text-align: center;
+  padding: 22px 16px 14px;
+  background: linear-gradient(135deg, #e91e8c, #1565c0);
+  color: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.header h1 {
+  font-size: clamp(1rem, 5vw, 1.75rem);
+  font-weight: 900;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.header p { font-size: .82rem; opacity: .88; margin-top: 4px; }
+
+/* ── Tabs ────────────────────────────────── */
+.tabs-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 12px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.tab-btn {
+  padding: 10px 26px;
+  border: 2.5px solid #e91e8c;
+  border-radius: 50px;
+  background: white;
+  color: #e91e8c;
+  font-size: .9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .2s;
+  min-width: 100px;
+  position: relative;
+}
+/* Boton bloqueado */
+.tab-btn.locked {
+  border-color: #ccc;
+  color: #bbb;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+.tab-btn.locked::after {
+  content: ' 🔒';
+  font-size: .75rem;
+}
+/* Boton desbloqueado */
+.tab-btn.unlocked {
+  border-color: #e91e8c;
+  color: #e91e8c;
+  background: white;
+  cursor: pointer;
+}
+.tab-btn.unlocked:hover,
+.tab-btn.active {
+  background: linear-gradient(135deg, #e91e8c, #1565c0);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+/* Boton completado */
+.tab-btn.completed {
+  border-color: #4caf50;
+  color: #4caf50;
+  background: white;
+}
+.tab-btn.completed::after {
+  content: ' ✅';
+  font-size: .75rem;
+}
+.tab-btn.completed:hover,
+.tab-btn.completed.active {
+  background: linear-gradient(135deg, #4caf50, #1565c0);
+  color: white;
+  border-color: transparent;
+}
+
+/* ── Panels ──────────────────────────────── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── Card ────────────────────────────────── */
+.card-wrap {
+  position: relative;
+  width: min(420px, 95vw);
+  aspect-ratio: 1086 / 1448;
+  margin: 20px auto 0;
+  user-select: none;
+}
+.card-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border-radius: 14px; display: block; object-fit: fill;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+/* ── Ovals ───────────────────────────────── */
+.oval-scratch {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: crosshair;
+  z-index: 10;
+  box-shadow: 0 0 0 3px #ffd700, 0 0 0 5px #b8860b, 0 4px 15px rgba(0,0,0,0.3);
+}
+canvas.scratch-layer {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block; z-index: 11;
+}
+
+/* ── Controls ────────────────────────────── */
+.controls { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; }
+.hint { color: #888; font-size: .82rem; text-align: center; }
+.reset-btn {
+  padding: 10px 28px; border: none; border-radius: 50px;
+  background: linear-gradient(135deg, #e91e8c, #1565c0);
+  color: white; font-size: .9rem; font-weight: 700;
+  cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transition: transform .15s;
+}
+.reset-btn:hover { transform: translateY(-2px); }
+
+/* ── Toast bloqueado ─────────────────────── */
+.lock-toast {
+  position: fixed; top: 80px; left: 50%;
+  transform: translateX(-50%);
+  background: #e53935; color: white;
+  padding: 12px 24px; border-radius: 50px;
+  font-size: .88rem; font-weight: 700;
+  z-index: 600; opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none; white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.lock-toast.show { opacity: 1; }
+
+/* ── Fixed buttons ───────────────────────── */
+.music-btn {
+  position: fixed; top: 14px; right: 14px;
+  width: 44px; height: 44px; border-radius: 50%; border: none;
+  background: linear-gradient(135deg, #e91e8c, #1565c0);
+  color: white; font-size: 1.2rem; cursor: pointer; z-index: 500;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .15s;
+}
+.music-btn:hover { transform: scale(1.1); }
+.share-btn {
+  position: fixed; top: 14px; left: 14px;
+  width: 44px; height: 44px; border-radius: 50%; border: none;
+  background: linear-gradient(135deg, #1565c0, #e91e8c);
+  color: white; font-size: 1.2rem; cursor: pointer; z-index: 500;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .15s;
+}
+.share-btn:hover { transform: scale(1.1); }
+
+/* ── Toast compartir ─────────────────────── */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b; color: white;
+  padding: 10px 22px; border-radius: 50px;
+  font-size: .85rem; font-weight: 600;
+  z-index: 600; opacity: 0; transition: opacity .3s;
+  pointer-events: none; white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* ── Confetti ────────────────────────────── */
+#cv-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 400; display: none; }
+#cv-confetti.show { display: block; }
+
+/* ── Celebration popup ───────────────────── */
+.celebration {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.65); z-index: 300;
+  align-items: center; justify-content: center;
+}
+.celebration.show { display: flex; }
+.cel-box {
+  background: white; border-radius: 24px;
+  padding: 36px 44px; text-align: center;
+  animation: popIn .45s cubic-bezier(.175,.885,.32,1.275);
+  max-width: 300px;
+}
+@keyframes popIn { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.cel-box h2 {
+  font-size: 1.4rem; font-weight: 900; margin-top: 10px;
+  background: linear-gradient(90deg, #e91e8c, #1565c0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.cel-close {
+  margin-top: 14px; padding: 10px 26px;
+  border: 2px solid #1565c0; border-radius: 50px;
+  background: white; color: #1565c0;
+  font-weight: 700; cursor: pointer; font-size: .88rem;
+  transition: background .2s, color .2s;
+}
+.cel-close:hover { background: #1565c0; color: white; }
